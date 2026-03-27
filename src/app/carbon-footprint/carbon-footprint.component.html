@@ -1,0 +1,56 @@
+<div>
+  <p>Consommation par litre pour 100 km : {{consommationParLitrePour100Km | number: '1.0-2' }} L</p>
+  <p>Distance parcourue : {{nombreDeKm}} KM</p>
+  <p>Consommation totale : {{consommationTotale}} L/KM</p>
+</div>
+
+<section>
+  <div *ngIf= "consommationParLitrePour100Km > 7 "
+  
+    [ngStyle]="{'color': 'red'}"
+    [ngClass] = "{'hauteDistance': nombreDeKm > 500,
+    'basseDistance': nombreDeKm < 100 }" >
+    <p> Attention, votre consommation est élevée !</p>
+  </div>
+  
+  <div *ngIf= "consommationParLitrePour100Km < 4" 
+     [ngStyle]="{'color': 'green'}">
+     <p>Félicitation, votre consommation est faible</p>
+  </div>
+
+
+  <button (click)="ajouterBouton()">+100 km</button>
+
+</section>
+  <h2>Liste des voyages</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Distance</th>
+        <th>Consommation pour 100 kms</th>
+        <th>Quantité de CO2</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let voyage of voyages">
+        <td>{{ voyage.nombreDeKm }} km</td>
+        <td>{{ voyage.consommationParLitrePour100Km }} L</td>
+        <td>{{ voyage.quantiteCO2 }}</td>
+      </tr>
+    </tbody>
+    <tbody>
+      @for (voyage of voyages; track voyage) {
+        <tr>
+          <td>{{ voyage.nombreDeKm }} km</td>
+          <td>{{ voyage.consommationParLitrePour100Km }} L</td>
+          <td>{{ voyage.quantiteCO2 }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  
+
+  <button (click)="genererVoyage()">Générer voyage</button>
+
+  <app-carbon-footprint-form></app-carbon-footprint-form>
+  <app-carbon-footprint-result></app-carbon-footprint-result>

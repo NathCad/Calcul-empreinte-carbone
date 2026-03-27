@@ -1,0 +1,30 @@
+/* Header de base */
+.header {
+    padding: 20px;
+    background-color: #f5f5f5;
+    text-align: center; /* centre le contenu horizontalement */
+  }
+  
+  .titre-header {
+    display: flex;
+    justify-content: center;
+    color: orange;
+    margin-bottom: 30px;
+    font-size: 24px;
+  }
+  
+  .nom-utilisateur {
+    display: flex;
+    justify-content: center;
+    margin: 5px 0 15px 0;
+    font-size: 18px;
+  }
+  
+  /* Image voiture */
+  .voiture {
+    width: 100px;      /* ajuste la taille de la voiture */
+    margin-top: 10px;  /* espace entre le message et la voiture */
+    display: block;    /* pour que le margin-top fonctionne */
+    margin-left: auto;
+    margin-right: auto; /* centre l’image horizontalement */
+  }
